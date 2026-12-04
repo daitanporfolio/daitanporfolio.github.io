@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Đặng Trần Đại Tần — Portfolio</title>
+
+  <script>
+  /* ============================================================================
+     KHU VỰC CHÈN HÌNH ẢNH & LINK VIDEO (CHỈ DÁN LINK VÀO GIỮA DẤU "")
+     - Hỗ trợ link Google Drive (bật chia sẻ "Bất kỳ ai có đường liên kết")
+     - Hỗ trợ link YouTube, Vimeo, hoặc file up cùng thư mục GitHub (vd: "./anh1.jpg")
+     ============================================================================ */
+  window.PORTFOLIO_CONFIG = {
+    // 1. ẢNH CHÂN DUNG (TRANG CHỦ)
+    avatar: "https://drive.google.com/file/d/1jDHpPScDUh2sGR3Yc9WTpj6vzLI5NaoG/view?usp=drive_link",
+
+    // 2. ẢNH 5 DỰ ÁN (Tỷ lệ 16:10)
+    projects: {
+      muaChan: "https://drive.google.com/file/d/1QtuRTl60NvkdPt-QsubIHrhHvl8QN9_P/view?usp=drive_link",        // Dự án 1: Nghệ Thuật Múa Chằn Tại Trà Vinh
+      meuSolutions: "https://drive.google.com/file/d/161YYYjXd-gTcj9bvTWxAAPhGF6Ryye-l/view?usp=drive_link",   // Dự án 2: MeU Solutions
+      tamAnhHao: "https://drive.google.com/file/d/1Vib7tj3j9ToI57RVGUgl-zCV6ocX96-j/view?usp=drive_link",      // Dự án 3: Tâm Anh Hào: Giữ Hồn Lân Việt
+      hoaNoKhongMau: "https://drive.google.com/file/d/1WB0MKVDPjbrQ5ywIRBbAYW15bKREU0Vk/view?usp=drive_link",  // Dự án 4: Unofficial MV Hoa Nở Không Màu
+      troXua: "https://drive.google.com/file/d/1YWLb5bccFvej-PsfN7vAPHnbfv8VrTpp/view?usp=drive_link"          // Dự án 5: Media Event Trò Xưa
+    },
+
+    // 3. ẢNH 9 POSTER (Tỷ lệ 3:4)
+    posters: {
+      poster1: "https://drive.google.com/file/d/1AmKECKVFmPhkfGjnWSgF3h-rvyAf-XHf/view?usp=drive_link",
+      poster2: "https://drive.google.com/file/d/1PZCWUAxwDlZGUSPY1i1u5adKz-kptSOO/view?usp=drive_link",
+      poster3: "https://drive.google.com/file/d/1iXtbSrJx74K0xy-13uyJWgWUMBG-Aa4p/view?usp=drive_link",
+      poster4: "https://drive.google.com/file/d/1K5Ea50jREtWC6wVF-9_pa2UT7f2x1LjN/view?usp=drive_link",
+      poster5: "https://drive.google.com/file/d/1kQLD8eTtUAe-6xmFYEO1x8gICZE9asag/view?usp=drive_link",
+      poster6: "https://drive.google.com/file/d/1let_Lae04HPAXfM5U_ophQDzAjkS0mQo/view?usp=drive_link",
+      poster7: "https://drive.google.com/file/d/1RCgEAMzGsVQcidj6M5bcPb_cJBdUcZ-0/view?usp=drive_link",
+      poster8: "https://drive.google.com/file/d/1T8e2fHLK8Ow0e8gQ5t4in6UnqOAS7ltG/view?usp=drive_link",
+      poster9: "https://drive.google.com/file/d/189HX5LkxbxW2U4NcZainwxBpGwY07AAd/view?usp=drive_link"
+    },
+
+    // 4. LINK 5 VIDEO (YouTube / Google Drive / file .mp4 trên GitHub)
+    videos: {
+      muaChan: "https://youtu.be/eE2G2A1ESd0?si=g3-GR4zUvJMz_hYz",        // Video 1: Múa Chằn Trà Vinh
+      meuSolutions: "https://drive.google.com/file/d/1XFyLD1SG0jcJ_jNVRvrBbc9Na5Ur-svj/view?usp=drive_link",   // Video 2: MeU Solutions
+      tamAnhHao: "https://drive.google.com/file/d/1c1kBSobGUy1F5FrljDsjzmRbfxYynobW/view?usp=sharing",      // Video 3: Tâm Anh Hào
+      hoaNoKhongMau: "https://youtu.be/ulnzusXeLNk?si=_eyjrnmQGRVNaXCX",  // Video 4: MV Hoa Nở Không Màu
+      troXua: "https://drive.google.com/file/d/18WCVTenXYuTG_DbgCFV8zAjjhS8EoUYa/view?usp=drive_link"          // Video 5: Event Trò Xưa
+    }
+  };
+  </script>
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+            display: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+          colors: {
+            abyss: '#020b16',
+            deep: '#041526',
+            ocean: '#07223a',
+            cyanGlow: '#38bdf8',
+            tealGlow: '#06b6d4',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #020b16;
+      color: #e2e8f0;
+      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism surfaces */
+    .glass {
+      background: rgba(4, 21, 38, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+
+    .glass-card {
+      background: rgba(4, 21, 38, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.14);
+    }
+
+    /* Full-Screen 3D CGI Shark Intro Overlay */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: linear-gradient(180deg, #072c46 0%, #041526 48%, #020b16 100%);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+
+    #intro-overlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #shark-cgi-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Underwater Light Rays (Hero & Outro) */
+    .ocean-rays {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ray {
+      position: absolute;
+      top: -15%;
+      width: 18vw;
+      height: 120%;
+      background: linear-gradient(
+        180deg,
+        rgba(56, 189, 248, 0.15) 0%,
+        rgba(6, 182, 212, 0.05) 50%,
+        rgba(2, 11, 22, 0) 100%
+      );
+      transform-origin: top center;
+      filter: blur(18px);
+      animation: raySway 9.5s ease-in-out infinite alternate;
+    }
+
+    .ray-1 { left: 8%; width: 22vw; --r-start: -15deg; --r-end: -7deg; animation-delay: 0s; }
+    .ray-2 { left: 36%; width: 17vw; --r-start: -5deg; --r-end: 5deg; animation-delay: -3s; opacity: 0.8; }
+    .ray-3 { left: 64%; width: 20vw; --r-start: 5deg; --r-end: 14deg; animation-delay: -5.5s; opacity: 0.85; }
+    .ray-4 { left: 84%; width: 14vw; --r-start: 12deg; --r-end: 21deg; animation-delay: -2s; opacity: 0.6; }
+
+    @keyframes raySway {
+      0% { transform: rotate(var(--r-start, -10deg)) scaleX(0.95); opacity: 0.45; }
+      100% { transform: rotate(var(--r-end, 8deg)) scaleX(1.1); opacity: 0.85; }
+    }
+
+    /* Hero Reveal after Intro */
+    .hero-reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-reveal-d1 { transition-delay: 0.12s; }
+    .hero-reveal-d2 { transition-delay: 0.24s; }
+
+    /* Organic Blob Frame for Portrait */
+    .organic-frame {
+      border-radius: 60% 40% 53% 47% / 45% 57% 43% 55%;
+      box-shadow: 0 0 50px rgba(56, 189, 248, 0.22), inset 0 0 24px rgba(56, 189, 248, 0.16);
+      transition: border-radius 1.1s ease-in-out, box-shadow 0.4s ease;
+    }
+
+    .organic-frame:hover {
+      border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%;
+      box-shadow: 0 0 60px rgba(56, 189, 248, 0.32), inset 0 0 28px rgba(56, 189, 248, 0.24);
+    }
+
+    /* Gentle Scroll Fade-In */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+
+    .reveal-on-scroll.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Hover Zoom for Posters */
+    .poster-card {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.38s ease,
+                  border-color 0.38s ease;
+    }
+
+    .poster-card:hover {
+      transform: scale(1.03);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 18px 42px -10px rgba(2, 11, 22, 0.88), 0 0 26px rgba(56, 189, 248, 0.24);
+    }
+
+    /* Custom Canvas Showreel Scrubber */
+    input[type="range"].video-scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(148, 163, 184, 0.25);
+      height: 5px;
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].video-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+      cursor: pointer;
+    }
+
+    /* Fullscreen Support for Built-in Canvas Video Frame */
+    #video-player-container:fullscreen,
+    #video-player-container:-webkit-full-screen,
+    #video-player-container.video-pseudo-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      background: #020b16;
+    }
+
+    #video-player-container:fullscreen > div:first-child,
+    #video-player-container:-webkit-full-screen > div:first-child,
+    #video-player-container.video-pseudo-fullscreen > div:first-child {
+      flex: 1;
+      aspect-ratio: auto;
+      height: 100%;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #020b16; }
+    ::-webkit-scrollbar-thumb { background: #0b2c4c; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-400/30 selection:text-sky-200">
+
+  <!-- ========================================================= -->
+  <!-- 0. FULL-SCREEN 3D CGI SHARK INTRO OVERLAY (THREE.JS r128)  -->
+  <!-- ========================================================= -->
+  <div id="intro-overlay" aria-label="Hiệu ứng mở đầu cá mập 3D">
+    <canvas id="shark-cgi-canvas"></canvas>
+
+    <button
+      id="btn-skip-intro"
+      type="button"
+      class="fixed bottom-6 right-6 z-20 glass px-4 py-2.5 rounded-full text-xs font-medium text-sky-200 hover:text-white hover:border-sky-400/60 transition flex items-center gap-2 shadow-xl"
+    >
+      <span>Bỏ qua Intro</span>
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 1. FIXED GLASSMORPHISM NAVBAR                              -->
+  <!-- ========================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3">
+      <nav class="glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between shadow-lg shadow-black/40">
+        <!-- Monogram Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400/25 to-cyan-600/30 border border-sky-400/40 flex items-center justify-center group-hover:border-cyan-300 transition shrink-0">
+            <span class="text-sm font-display font-extrabold tracking-tight text-sky-300">ĐT</span>
+          </div>
+          <span class="text-xs sm:text-sm font-display font-bold tracking-wider text-white whitespace-nowrap">ĐẶNG TRẦN ĐẠI TẦN</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#home" class="px-3 py-2 text-sm text-slate-300 hover:text-sky-300 rounded-lg hover:bg-sky-400/10 transition">Trang chủ</a>
+          <a href="#projects" class="px-3 py-2 text-sm text-slate-300 hover:text-sky-300 rounded-lg hover:bg-sky-400/10 transition">Dự án</a>
+          <a href="#posters" class="px-3 py-2 text-sm text-slate-300 hover:text-sky-300 rounded-lg hover:bg-sky-400/10 transition">Poster</a>
+          <a href="#video" class="px-3 py-2 text-sm text-slate-300 hover:text-sky-300 rounded-lg hover:bg-sky-400/10 transition">Video</a>
+          <a href="#contact" class="px-3 py-2 text-sm text-slate-300 hover:text-sky-300 rounded-lg hover:bg-sky-400/10 transition">Cảm ơn</a>
+        </div>
+
+        <!-- Replay Intro & Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-replay-intro"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-sky-300 bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/30 transition active:scale-95"
+            title="Phát lại hiệu ứng mở đầu"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span class="hidden sm:inline">Phát lại Intro</span>
+            <span class="sm:hidden">Intro</span>
+          </button>
+
+          <button
+            id="btn-mobile-menu"
+            type="button"
+            aria-label="Mở menu"
+            class="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-sky-400/10 transition"
+          >
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden mt-2 glass rounded-2xl p-3 space-y-1 shadow-xl">
+        <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-sky-400/15 hover:text-sky-300 transition">Trang chủ</a>
+        <a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-sky-400/15 hover:text-sky-300 transition">Dự án</a>
+        <a href="#posters" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-sky-400/15 hover:text-sky-300 transition">Poster</a>
+        <a href="#video" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-sky-400/15 hover:text-sky-300 transition">Video</a>
+        <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-sky-400/15 hover:text-sky-300 transition">Cảm ơn</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 2. HERO SECTION (MINIMALIST PORTFOLIO COVER)               -->
+  <!-- ========================================================= -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-20"
+    style="background: radial-gradient(ellipse at 50% 0%, #07223a 0%, #041526 48%, #020b16 100%);">
+
+    <div class="ocean-rays" aria-hidden="true">
+      <div class="ray ray-1"></div>
+      <div class="ray ray-2"></div>
+      <div class="ray ray-3"></div>
+      <div class="ray ray-4"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Column -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="hero-reveal space-y-3.5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-400/10 border border-sky-400/30 text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+              <span>PORTFOLIO</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.45rem] xl:text-[3.05rem] font-display font-extrabold tracking-tight text-white leading-[1.32] lg:whitespace-nowrap">
+              ĐẶNG TRẦN ĐẠI TẦN
+            </h1>
+
+            <p class="text-sm sm:text-base uppercase tracking-widest text-cyan-400 font-semibold">
+              INTERN MEDIA
+            </p>
+          </div>
+
+          <p class="hero-reveal hero-reveal-d1 text-sm sm:text-base text-slate-300/90 max-w-xl mx-auto lg:mx-0 text-justify leading-relaxed">
+            Em là sinh viên năm cuối ngành Truyền thông đa phương tiện, định hướng phát triển trong lĩnh vực Media. Em có khả năng sáng tạo nội dung, lên ý tưởng, quay phim, thiết kế cơ bản và hậu kỳ video. Bên cạnh đó, em quan tâm đến việc ứng dụng AI trong sáng tạo nội dung và phát triển website nhằm tối ưu quy trình sản xuất, hiện thực hóa ý tưởng truyền thông. Em mong muốn vận dụng kiến thức chuyên ngành vào môi trường thực tế, tích lũy kinh nghiệm và phát triển kỹ năng chuyên môn.
+          </p>
+
+          <div class="hero-reveal hero-reveal-d2 flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a
+              href="#projects"
+              class="px-6 py-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-sm transition shadow-lg shadow-sky-400/25 flex items-center gap-2"
+            >
+              <span>Xem dự án</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a
+              href="#contact"
+              class="px-6 py-3.5 rounded-xl glass hover:bg-sky-400/15 text-sky-200 font-medium text-sm transition border border-sky-400/30"
+            >
+              Liên hệ
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Organic Blob Portrait Frame -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="hero-reveal hero-reveal-d2 relative">
+            <div class="absolute -inset-4 bg-sky-400/15 blur-2xl rounded-full pointer-events-none"></div>
+            <div class="organic-frame relative w-64 h-64 sm:w-80 sm:h-80 overflow-hidden border border-sky-300/35 bg-gradient-to-b from-[#0b2f52] via-[#061b33] to-[#020b16] p-2">
+              <div id="portrait-container" class="w-full h-full overflow-hidden relative flex items-center justify-center bg-gradient-to-b from-[#0a2c4d] via-[#05182d] to-[#020b16]" style="border-radius: inherit;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 3. PROJECTS SECTION (SCROLL FADE-IN, 5 CENTERED CARDS)     -->
+  <!-- ========================================================= -->
+  <section id="projects" class="relative py-24 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="reveal-on-scroll text-center mb-14">
+      <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">Dự Án Nổi Bật</h2>
+    </div>
+
+    <div id="projects-grid" class="flex flex-wrap justify-center gap-7"></div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. POSTERS SECTION (3x3 GRID, SUBTLE HOVER ZOOM)           -->
+  <!-- ========================================================= -->
+  <section id="posters" class="relative py-24 sm:py-28 px-4 sm:px-6 lg:px-8"
+    style="background: linear-gradient(180deg, #020b16 0%, #041526 50%, #020b16 100%);">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal-on-scroll text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">Bộ Sưu Tập Poster</h2>
+      </div>
+
+      <div id="posters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 5. VIDEO & SHOWREEL SECTION (DIRECT PLAYBACK, READ-ONLY)   -->
+  <!-- ========================================================= -->
+  <section id="video" class="relative py-24 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="reveal-on-scroll text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">Khung Phát Video Trực Tiếp</h2>
+    </div>
+
+    <!-- 5 Project Video Pill Tabs -->
+    <div id="video-playlist" class="reveal-on-scroll flex flex-wrap items-center justify-center gap-2.5 mb-7"></div>
+
+    <!-- Clean 16:9 Cinema Frame -->
+    <div id="video-player-container" class="reveal-on-scroll relative rounded-2xl overflow-hidden glass border border-sky-400/25 shadow-2xl shadow-black/70">
+      <div class="relative aspect-video w-full bg-[#020b16] overflow-hidden">
+        <!-- Mode A: Interactive Ocean Canvas Showreel (when URL is empty) -->
+        <canvas id="showreel-canvas" class="w-full h-full block"></canvas>
+
+        <!-- Mode B: Direct MP4 / WebM / MOV / Relative Repo Video -->
+        <video
+          id="direct-video-el"
+          class="hidden w-full h-full object-contain bg-black"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+
+        <!-- Mode C: Google Drive / YouTube / Vimeo Embed Iframe -->
+        <iframe
+          id="embed-iframe-el"
+          title="Trình phát video Portfolio"
+          class="hidden w-full h-full border-0"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+
+        <!-- Direct Big Play Button Overlay (Canvas mode only) -->
+        <button
+          id="video-big-play"
+          type="button"
+          aria-label="Phát trực tiếp"
+          class="absolute inset-0 m-auto w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-sky-400/20 hover:bg-sky-400/35 backdrop-blur-md border border-sky-300/60 flex items-center justify-center text-white transition-all duration-300 hover:scale-110 shadow-[0_0_40px_rgba(56,189,248,0.45)] group"
+        >
+          <svg class="w-9 h-9 sm:w-10 sm:h-10 translate-x-0.5 text-white group-hover:text-sky-200 transition" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6 4 20 12 6 20 6 4" />
+          </svg>
+        </button>
+
+        <!-- Active Clip Badge (Canvas mode only) -->
+        <div id="video-top-badge" class="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-slate-950/65 backdrop-blur-md border border-sky-400/25 text-[11px] font-medium text-sky-300 flex items-center gap-2 pointer-events-none max-w-[85%] truncate">
+          <span id="video-status-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+          <span id="video-clip-title-badge" class="truncate">MÚA CHẰN TRÀ VINH</span>
+        </div>
+      </div>
+
+      <!-- Canvas Controls Bar (Auto-hidden when native <video> or <iframe> is active) -->
+      <div id="video-controls-bar" class="px-4 sm:px-6 py-3.5 bg-[#03101f]/95 border-t border-sky-400/15 flex items-center gap-3 sm:gap-5">
+        <button id="video-play-toggle" type="button" aria-label="Phát hoặc Tạm dừng" class="p-2 rounded-lg text-sky-300 hover:bg-sky-400/15 transition">
+          <svg id="icon-play" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6 4 20 12 6 20 6 4" />
+          </svg>
+          <svg id="icon-pause" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+          </svg>
+        </button>
+
+        <span id="video-time" class="text-xs font-mono text-slate-300 whitespace-nowrap">00:00 / 00:30</span>
+
+        <div class="flex-1 flex items-center">
+          <input id="video-scrubber" type="range" min="0" max="30" step="0.05" value="0" class="video-scrubber w-full" aria-label="Thanh tiến trình" />
+        </div>
+
+        <button id="video-fullscreen" type="button" aria-label="Toàn màn hình" class="p-2 rounded-lg text-slate-300 hover:text-sky-300 hover:bg-sky-400/15 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 6. THANK YOU / OUTRO SECTION (LIGHT RAYS & BUBBLES)        -->
+  <!-- ========================================================= -->
+  <footer id="contact" class="relative min-h-[76vh] flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6 lg:px-8 py-24"
+    style="background: radial-gradient(ellipse at 50% 0%, #07223a 0%, #041526 46%, #020b16 100%);">
+
+    <div class="ocean-rays opacity-75" aria-hidden="true">
+      <div class="ray ray-1"></div>
+      <div class="ray ray-2"></div>
+      <div class="ray ray-3"></div>
+    </div>
+
+    <canvas id="outro-bubbles-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <div class="reveal-on-scroll relative z-10 text-center max-w-2xl mx-auto space-y-6 my-auto">
+      <p class="text-xs uppercase tracking-[0.28em] text-cyan-400 font-semibold">
+        THANK YOU FOR WATCHING
+      </p>
+
+      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white">
+        XIN CẢM ƠN!
+      </h2>
+
+      <p class="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-xl mx-auto">
+        Cảm ơn anh chị đã dành thời gian xem qua Portfolio của em.
+      </p>
+
+      <!-- Copyable Contact Pills -->
+      <div class="pt-3 flex flex-wrap items-center justify-center gap-3.5">
+        <button
+          id="btn-copy-email"
+          type="button"
+          class="glass hover:bg-sky-400/15 border border-sky-400/30 px-5 py-3 rounded-full text-xs sm:text-sm text-sky-200 hover:text-white transition flex items-center gap-2.5 active:scale-95"
+        >
+          <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          <span>daitan7733@gmail.com</span>
+        </button>
+
+        <button
+          id="btn-copy-phone"
+          type="button"
+          class="glass hover:bg-sky-400/15 border border-sky-400/30 px-5 py-3 rounded-full text-xs sm:text-sm text-sky-200 hover:text-white transition flex items-center gap-2.5 active:scale-95"
+        >
+          <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>0342298162</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="relative z-10 mt-16 text-xs text-slate-500">
+      © 2026 Đặng Trần Đại Tần
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODALS (PROJECT DETAIL & POSTER LIGHTBOX)                  -->
+  <!-- ========================================================= -->
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+    <div class="glass rounded-2xl max-w-2xl w-full overflow-hidden border border-sky-400/30 shadow-2xl">
+      <div id="modal-project-media" class="aspect-[16/10] w-full bg-[#041526] flex items-center justify-center overflow-hidden"></div>
+      <div class="p-6 space-y-3 relative">
+        <button id="btn-close-project-modal" type="button" aria-label="Đóng" class="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-sky-400/15 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="flex flex-wrap items-center gap-2 pr-8">
+          <span id="modal-project-role" class="inline-block px-3 py-1 rounded-full bg-sky-400/15 border border-sky-400/30 text-xs text-sky-300 font-medium"></span>
+          <span id="modal-project-org" class="text-xs text-cyan-300/90 font-medium"></span>
+          <span id="modal-project-period" class="text-xs text-slate-400 font-medium"></span>
+        </div>
+        <h3 id="modal-project-title" class="text-xl sm:text-2xl font-display font-bold text-white leading-snug"></h3>
+        <p id="modal-project-desc" class="text-sm text-slate-300 leading-relaxed pt-1 text-justify"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Poster Fullscreen Lightbox -->
+  <div id="poster-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/92 backdrop-blur-md">
+    <button id="btn-close-lightbox" type="button" aria-label="Đóng" class="fixed top-5 right-5 z-20 p-2.5 rounded-full glass text-slate-200 hover:text-white hover:border-sky-400/60 transition">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+
+    <button id="btn-lightbox-prev" type="button" aria-label="Poster trước" class="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full glass text-sky-200 hover:text-white hover:border-sky-400/60 transition">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+
+    <button id="btn-lightbox-next" type="button" aria-label="Poster tiếp theo" class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full glass text-sky-200 hover:text-white hover:border-sky-400/60 transition">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+
+    <div class="flex flex-col items-center gap-3 max-w-4xl w-full">
+      <div id="lightbox-content" class="max-h-[82vh] rounded-2xl overflow-hidden shadow-2xl border border-sky-400/25 bg-[#041526] flex items-center justify-center"></div>
+      <div id="lightbox-caption" class="text-sm font-semibold text-sky-200 tracking-wide"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 glass px-5 py-2.5 rounded-full text-xs sm:text-sm text-sky-200 border border-sky-400/40 shadow-xl">
+    Đã sao chép
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION (READS FROM window.PORTFOLIO_CONFIG)-->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const CONFIG = window.PORTFOLIO_CONFIG || {
+        avatar: '',
+        projects: {},
+        posters: {},
+        videos: {},
+      };
+
+      /* ---------------------------------------------------------
+         STATIC METADATA MAPPED TO window.PORTFOLIO_CONFIG KEYS
+      --------------------------------------------------------- */
+      const PROJECT_LIST = [
+        {
+          key: 'muaChan',
+          title: 'Nghệ Thuật Múa Chằn Tại Trà Vinh',
+          tag: 'Project Manager • Animator • Voice Over',
+          time: '10/2026 – 12/2026',
+          org: 'Srok Channel',
+          detail:
+            'Phóng sự: Nghệ Thuật Múa Chằn Tại Trà Vinh. Đảm nhận Project Manager, phụ trách lên ý tưởng, định hướng và điều phối sản xuất; đồng thời thực hiện Motion Graphics và Voice-over. Dự án đạt hơn 200.000 lượt xem, riêng phóng sự vượt 100.000 lượt xem và 5.000 lượt thả cảm xúc.',
+        },
+        {
+          key: 'meuSolutions',
+          title: 'MeU Solutions',
+          tag: 'Thực Tập Sinh Truyền Thông',
+          time: '10/2026 – 11/2026',
+          org: 'MeU Solutions',
+          detail:
+            'Tham gia xây dựng Content Plan, phát triển ý tưởng và sản xuất nội dung hình ảnh, video cho các nền tảng mạng xã hội.',
+        },
+        {
+          key: 'tamAnhHao',
+          title: 'Tâm Anh Hào: Giữ Hồn Lân Việt',
+          tag: 'Editor • Voice Over',
+          time: '07/2026 – 08/2026',
+          org: 'Mạch Production',
+          detail:
+            'Phóng sự “Tâm Anh Hào: Giữ Hồn Lân Việt”. Biên tập hậu kỳ và thực hiện thu âm Voice-over, đảm bảo nội dung và nhịp dựng phù hợp với mạch kể của phóng sự.',
+        },
+        {
+          key: 'hoaNoKhongMau',
+          title: 'Unofficial MV Hoa Nở Không Màu',
+          tag: 'Editor • Designer • Vocal',
+          time: '06/2026 – 08/2026',
+          org: 'Anima Media',
+          detail:
+            'Thực hiện hậu kỳ video, thiết kế hình ảnh và tham gia thu âm Vocal cho dự án Unofficial MV Hoa Nở Không Màu.',
+        },
+        {
+          key: 'troXua',
+          title: 'Media Event Trò Xưa',
+          tag: 'Leader Ban Hậu Kỳ',
+          time: '04/2026 – 07/2026',
+          org: 'Sự kiện Trò Xưa',
+          detail:
+            'Quản lý và điều phối Ban Hậu kỳ, xây dựng timeline, phân công công việc, trực tiếp Edit, Design và theo dõi, thúc đẩy tiến độ hoàn thiện sản phẩm.',
+        },
+      ];
+
+      const POSTER_LIST = Array.from({ length: 9 }, (_, i) => ({
+        key: `poster${i + 1}`,
+        title: `Poster ${i + 1}`,
+      }));
+
+      const VIDEO_LIST = [
+        { key: 'muaChan', label: 'Múa Chằn Trà Vinh', subtitle: 'Srok Channel • Nghệ Thuật Múa Chằn Tại Trà Vinh' },
+        { key: 'meuSolutions', label: 'MeU Solutions', subtitle: 'MeU Solutions • Truyền thông đa nền tảng' },
+        { key: 'tamAnhHao', label: 'Tâm Anh Hào', subtitle: 'Mạch Production • Giữ Hồn Lân Việt' },
+        { key: 'hoaNoKhongMau', label: 'MV Hoa Nở Không Màu', subtitle: 'Anima Media • Unofficial MV' },
+        { key: 'troXua', label: 'Event Trò Xưa', subtitle: 'Sự kiện Trò Xưa • Hậu kỳ & Truyền thông' },
+      ];
+
+      /* ---------------------------------------------------------
+         1. SMART URL CONVERTERS (DRIVE / GITHUB / YOUTUBE / MP4)
+      --------------------------------------------------------- */
+      function extractGoogleDriveId(url) {
+        if (!url || typeof url !== 'string') return null;
+        const m1 = url.match(/drive\.google\.com\/file\/(?:u\/\d+\/)?d\/([A-Za-z0-9_-]+)/i);
+        if (m1) return m1[1];
+        const m2 = url.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:.*&)?id=([A-Za-z0-9_-]+)/i);
+        if (m2) return m2[1];
+        return null;
+      }
+
+      function convertGitHubBlobToRaw(url) {
+        const m = url.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/i);
+        if (!m) return null;
+        const cleanPath = m[4].replace(/[?#].*$/, '');
+        return `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}/${cleanPath}`;
+      }
+
+      function resolveImageUrl(rawUrl) {
+        if (!rawUrl || typeof rawUrl !== 'string') return null;
+        const text = rawUrl.trim();
+        if (!text) return null;
+
+        const driveId = extractGoogleDriveId(text);
+        if (driveId) {
+          return {
+            src: `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`,
+            fallback: `https://lh3.googleusercontent.com/d/${driveId}`,
+          };
+        }
+
+        const ghRaw = convertGitHubBlobToRaw(text);
+        if (ghRaw) {
+          return { src: ghRaw, fallback: '' };
+        }
+
+        return { src: text, fallback: '' };
+      }
+
+      function resolveVideoSource(rawUrl) {
+        if (!rawUrl || typeof rawUrl !== 'string' || !rawUrl.trim()) {
+          return { mode: 'canvas', src: '' };
+        }
+        let text = rawUrl.trim();
+
+        const iframeMatch = text.match(/<iframe[^>]+src=["']([^"']+)["']/i);
+        if (iframeMatch) {
+          text = iframeMatch[1].trim();
+        }
+
+        // 1. Google Drive
+        const driveId = extractGoogleDriveId(text);
+        if (driveId) {
+          return {
+            mode: 'embed',
+            src: `https://drive.google.com/file/d/${driveId}/preview`,
+          };
+        }
+
+        // 2. YouTube (watch, youtu.be, shorts, embed, live)
+        const ytMatch = text.match(
+          /(?:(?:m\.|www\.)?youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i
+        );
+        if (ytMatch) {
+          let embed = `https://www.youtube.com/embed/${ytMatch[1]}?rel=0&modestbranding=1`;
+          if (window.location && window.location.protocol && window.location.protocol.startsWith('http')) {
+            embed += `&origin=${encodeURIComponent(window.location.origin)}`;
+          }
+          return { mode: 'embed', src: embed };
+        }
+
+        // 3. Vimeo
+        const vimeoMatch = text.match(/vimeo\.com\/(?:video\/|channels\/[^/]+\/|groups\/[^/]+\/videos\/)?(\d+)/i);
+        if (vimeoMatch) {
+          return {
+            mode: 'embed',
+            src: `https://player.vimeo.com/video/${vimeoMatch[1]}`,
+          };
+        }
+
+        // 4. GitHub blob -> raw video stream
+        const ghRaw = convertGitHubBlobToRaw(text);
+        if (ghRaw) {
+          return { mode: 'video', src: ghRaw };
+        }
+
+        // 5. Direct video file or relative path
+        if (/\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(text) || /^(\.?\/|videos\/)/i.test(text)) {
+          return { mode: 'video', src: text };
+        }
+
+        if (iframeMatch) {
+          return { mode: 'embed', src: text };
+        }
+
+        return { mode: 'canvas', src: '' };
+      }
+
+      function createResilientImage(resolved, altText, imgClass, onAllFailed) {
+        const img = document.createElement('img');
+        img.src = resolved.src;
+        img.alt = altText;
+        img.className = imgClass;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+
+        let triedFallback = false;
+        img.onerror = function () {
+          if (!triedFallback && resolved.fallback) {
+            triedFallback = true;
+            img.src = resolved.fallback;
+          } else if (typeof onAllFailed === 'function') {
+            onAllFailed();
+          }
+        };
+        return img;
+      }
+
+      /* ---------------------------------------------------------
+         2. TOAST & CLIPBOARD COPY
+      --------------------------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-4');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-4');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      function copyToClipboard(text, message) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(message);
+        } catch (err) {
+          showToast('Không thể sao chép tự động.');
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         3. MOBILE NAVIGATION MENU
+      --------------------------------------------------------- */
+      const btnMobileMenu = document.getElementById('btn-mobile-menu');
+      const mobileMenu = document.getElementById('mobile-menu');
+      btnMobileMenu.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      /* ---------------------------------------------------------
+         4. REALISTIC 3D CGI SHARK INTRO (THREE.JS r128)
+      --------------------------------------------------------- */
+      const introOverlay = document.getElementById('intro-overlay');
+      const sharkCanvas = document.getElementById('shark-cgi-canvas');
+      const btnSkipIntro = document.getElementById('btn-skip-intro');
+      const btnReplayIntro = document.getElementById('btn-replay-intro');
+      const heroReveals = document.querySelectorAll('.hero-reveal');
+
+      let sRenderer = null;
+      let sScene = null;
+      let sCamera = null;
+      let sharkGroup = null;
+      let deformableMeshes = [];
+      let causticUniforms = { uTime: { value: 0 } };
+      let godRays = [];
+      let marineSnow = null;
+      let trailBubbles = [];
+      let sharkAnimId = null;
+      let introRunning = false;
+      let introStartTs = 0;
+      let introLastTs = null;
+      let introTimers = [];
+
+      function createSharkSkinTextures() {
+        const size = 1024;
+        const cCanvas = document.createElement('canvas');
+        cCanvas.width = size;
+        cCanvas.height = size;
+        const ctx = cCanvas.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, 0, size);
+        grad.addColorStop(0.00, '#e5f0f6');
+        grad.addColorStop(0.18, '#c6d6e0');
+        grad.addColorStop(0.32, '#698396');
+        grad.addColorStop(0.45, '#3b5468');
+        grad.addColorStop(0.50, '#2c4356');
+        grad.addColorStop(0.55, '#3b5468');
+        grad.addColorStop(0.68, '#698396');
+        grad.addColorStop(0.82, '#c6d6e0');
+        grad.addColorStop(1.00, '#e5f0f6');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        for (let i = 0; i < 420; i++) {
+          const x = Math.random() * size;
+          const y = (Math.random() < 0.5 ? 0.24 : 0.76) * size + (Math.random() - 0.5) * 140;
+          const rx = 25 + Math.random() * 85;
+          const ry = 8 + Math.random() * 24;
+          ctx.fillStyle = Math.random() < 0.5 ? 'rgba(54, 78, 96, 0.08)' : 'rgba(205, 224, 236, 0.08)';
+          ctx.beginPath();
+          ctx.ellipse(x, y, rx, ry, (Math.random() - 0.5) * 0.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (let i = 0; i < 6000; i++) {
+          const x = Math.random() * size;
+          const y = Math.random() * size;
+          ctx.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(10,25,40,0.045)';
+          ctx.fillRect(x, y, 2, 1.5);
+        }
+
+        // 5 Gill slits per side
+        const gillXStart = size * 0.665;
+        for (const side of [0.33, 0.67]) {
+          for (let g = 0; g < 5; g++) {
+            const gx = gillXStart + g * 13;
+            const gy = size * side;
+            ctx.strokeStyle = 'rgba(12, 24, 36, 0.78)';
+            ctx.lineWidth = 3.2;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(gx, gy - 26);
+            ctx.quadraticCurveTo(gx - 5, gy, gx + 2, gy + 26);
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(195, 220, 235, 0.22)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(gx + 3, gy - 24);
+            ctx.quadraticCurveTo(gx - 2, gy, gx + 5, gy + 24);
+            ctx.stroke();
+          }
+        }
+
+        const colorTex = new THREE.CanvasTexture(cCanvas);
+        colorTex.encoding = THREE.sRGBEncoding;
+        colorTex.anisotropy = 4;
+
+        const bCanvas = document.createElement('canvas');
+        bCanvas.width = 512;
+        bCanvas.height = 512;
+        const bCtx = bCanvas.getContext('2d');
+        bCtx.fillStyle = '#686868';
+        bCtx.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 5500; i++) {
+          const v = 90 + Math.floor(Math.random() * 65);
+          bCtx.fillStyle = `rgb(${v},${v},${v})`;
+          bCtx.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
+        }
+        const bumpTex = new THREE.CanvasTexture(bCanvas);
+        bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
+
+        return { colorTex, bumpTex };
+      }
+
+      function applyCausticShader(material) {
+        material.onBeforeCompile = (shader) => {
+          shader.uniforms.uTime = causticUniforms.uTime;
+          shader.vertexShader = shader.vertexShader
+            .replace(
+              '#include <common>',
+              `#include <common>
+               varying vec3 vWorldPos;
+               varying vec3 vWorldNorm;`
+            )
+            .replace(
+              '#include <worldpos_vertex>',
+              `#include <worldpos_vertex>
+               vWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+               vWorldNorm = normalize(mat3(modelMatrix) * objectNormal);`
+            );
+
+          shader.fragmentShader = shader.fragmentShader
+            .replace(
+              '#include <common>',
+              `#include <common>
+               uniform float uTime;
+               varying vec3 vWorldPos;
+               varying vec3 vWorldNorm;
+               float causticPattern(vec2 p, float t) {
+                 vec2 a = p * 1.45 + vec2(t * 0.45, -t * 0.3);
+                 vec2 b = p * 2.15 + vec2(-t * 0.35, t * 0.5);
+                 float w1 = sin(a.x + sin(a.y * 1.3 + t)) * cos(a.y + cos(a.x * 1.1 - t * 0.8));
+                 float w2 = sin(b.x * 1.2 - cos(b.y + t * 0.7)) * cos(b.y * 1.1 + sin(b.x - t));
+                 return pow(clamp((w1 + w2) * 0.5 + 0.5, 0.0, 1.0), 3.2);
+               }`
+            )
+            .replace(
+              '#include <dithering_fragment>',
+              `float upMask = smoothstep(0.05, 0.85, vWorldNorm.y);
+               float caust = causticPattern(vWorldPos.xz * 0.85, uTime);
+               gl_FragColor.rgb += vec3(0.28, 0.78, 0.96) * caust * upMask * 0.34;
+               #include <dithering_fragment>`
+            );
+        };
+      }
+
+      function createAirfoilFinGeometry(profileFn, spanSegs, chordSegs) {
+        const positions = [];
+        const uvs = [];
+        const indices = [];
+
+        for (let i = 0; i <= spanSegs; i++) {
+          const s = Math.min(1, Math.max(0, i / spanSegs));
+          const p = profileFn(s);
+          const chord = p.xLead - p.xTrail;
+
+          for (let j = 0; j <= chordSegs; j++) {
+            const theta = (j / chordSegs) * Math.PI * 2;
+            const c = Math.min(1, Math.max(0, 0.5 * (1 + Math.cos(theta))));
+            const x = p.xTrail + c * chord;
+
+            const halfThick =
+              p.thickness *
+              (0.2969 * Math.sqrt(Math.max(0.0001, c)) -
+                0.126 * c -
+                0.3516 * c * c +
+                0.2843 * c * c * c -
+                0.1015 * c * c * c * c) *
+              2.6;
+            const zOff = Math.sin(theta) >= 0 ? halfThick : -halfThick;
+
+            positions.push(x, p.y, p.zCenter + zOff);
+            uvs.push(c, s);
+          }
+        }
+
+        const stride = chordSegs + 1;
+        for (let i = 0; i < spanSegs; i++) {
+          for (let j = 0; j < chordSegs; j++) {
+            const a = i * stride + j;
+            const b = (i + 1) * stride + j;
+            const c = (i + 1) * stride + (j + 1);
+            const d = i * stride + (j + 1);
+            indices.push(a, b, d);
+            indices.push(b, c, d);
+          }
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+        geo.setIndex(indices);
+        geo.computeVertexNormals();
+        return geo;
+      }
+
+      function buildCGIShark() {
+        const root = new THREE.Group();
+        deformableMeshes = [];
+
+        const { colorTex, bumpTex } = createSharkSkinTextures();
+
+        const bodyMat = new THREE.MeshStandardMaterial({
+          map: colorTex,
+          bumpMap: bumpTex,
+          bumpScale: 0.015,
+          roughnessMap: bumpTex,
+          roughness: 0.36,
+          metalness: 0.08,
+        });
+        applyCausticShader(bodyMat);
+
+        const finMat = new THREE.MeshStandardMaterial({
+          color: 0x3a5468,
+          bumpMap: bumpTex,
+          bumpScale: 0.012,
+          roughness: 0.34,
+          metalness: 0.1,
+        });
+        applyCausticShader(finMat);
+
+        // 1. High-resolution organic fuselage (96 x 48, strictly clamped to avoid NaN)
+        const lengthSegs = 96;
+        const radialSegs = 48;
+        const positions = [];
+        const uvs = [];
+        const indices = [];
+
+        for (let i = 0; i <= lengthSegs; i++) {
+          const u = Math.min(1, Math.max(0, i / lengthSegs));
+          const x = -3.6 + u * 7.0;
+
+          let rx = 0;
+          let ryTop = 0;
+          let ryBot = 0;
+          let yCenter = 0;
+
+          if (u < 0.58) {
+            const t = Math.min(1, Math.max(0, u / 0.58));
+            const env = Math.max(0, Math.sin(t * Math.PI * 0.5));
+            const powEnv = Math.pow(env, 0.72);
+            rx = 0.09 + powEnv * 0.56;
+            ryTop = 0.11 + powEnv * 0.65;
+            ryBot = 0.09 + powEnv * 0.52;
+            yCenter = Math.sin(t * Math.PI) * 0.05;
+          } else {
+            const t = Math.min(1, Math.max(0, (u - 0.58) / 0.42));
+            const env = Math.max(0, Math.cos(t * Math.PI * 0.5));
+            rx = Math.pow(env, 0.68) * 0.65;
+            ryTop = Math.pow(env, 0.76) * 0.76;
+            ryBot = Math.pow(env, 0.95) * 0.61;
+            yCenter = -Math.pow(Math.max(0, t), 1.5) * 0.06;
+          }
+
+          for (let j = 0; j <= radialSegs; j++) {
+            const v = j / radialSegs;
+            const angle = v * Math.PI * 2 - Math.PI * 0.5;
+            const cosA = Math.cos(angle);
+            const sinA = Math.sin(angle);
+
+            let z = cosA * rx;
+            let y = (sinA >= 0 ? sinA * ryTop : sinA * ryBot) + yCenter;
+
+            if (u < 0.16 && Math.abs(sinA) < 0.25) z *= 1.18;
+            if (u > 0.80 && u < 0.90 && sinA < -0.55) {
+              const mT = Math.sin(((u - 0.80) / 0.10) * Math.PI);
+              y += mT * 0.12;
+            }
+
+            positions.push(x, y, z);
+            uvs.push(u, v);
+          }
+        }
+
+        const stride = radialSegs + 1;
+        for (let i = 0; i < lengthSegs; i++) {
+          for (let j = 0; j < radialSegs; j++) {
+            const a = i * stride + j;
+            const b = (i + 1) * stride + j;
+            const c = (i + 1) * stride + (j + 1);
+            const d = i * stride + (j + 1);
+            indices.push(a, b, d);
+            indices.push(b, c, d);
+          }
+        }
+
+        const bodyGeo = new THREE.BufferGeometry();
+        bodyGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        bodyGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+        bodyGeo.setIndex(indices);
+        bodyGeo.computeVertexNormals();
+
+        const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+        root.add(bodyMesh);
+        deformableMeshes.push({ mesh: bodyMesh, basePos: new Float32Array(positions) });
+
+        // 2. First Dorsal Fin
+        const dorsalGeo = createAirfoilFinGeometry((s) => ({
+          xLead: 0.95 - Math.pow(Math.max(0, s), 0.85) * 1.05,
+          xTrail: -0.25 - Math.sin(s * Math.PI * 0.75) * 0.12 + s * 0.18,
+          y: 0.52 + s * 1.18,
+          zCenter: 0,
+          thickness: (1 - s * 0.82) * 0.22,
+        }), 18, 20);
+        const dorsalMesh = new THREE.Mesh(dorsalGeo, finMat);
+        root.add(dorsalMesh);
+        deformableMeshes.push({ mesh: dorsalMesh, basePos: new Float32Array(dorsalGeo.attributes.position.array) });
+
+        // 3. Second Dorsal Fin
+        const dorsal2Geo = createAirfoilFinGeometry((s) => ({
+          xLead: -1.95 - s * 0.38,
+          xTrail: -2.35 - s * 0.04,
+          y: 0.22 + s * 0.36,
+          zCenter: 0,
+          thickness: (1 - s * 0.85) * 0.08,
+        }), 10, 14);
+        const dorsal2Mesh = new THREE.Mesh(dorsal2Geo, finMat);
+        root.add(dorsal2Mesh);
+        deformableMeshes.push({ mesh: dorsal2Mesh, basePos: new Float32Array(dorsal2Geo.attributes.position.array) });
+
+        // 4. Pectoral Fins
+        for (const side of [1, -1]) {
+          const pecGeo = createAirfoilFinGeometry((s) => ({
+            xLead: 1.48 - Math.pow(Math.max(0, s), 0.9) * 1.32,
+            xTrail: 0.42 - s * 0.72,
+            y: -0.26 - s * 0.52 - Math.pow(Math.max(0, s), 1.8) * 0.12,
+            zCenter: side * (0.44 + s * 1.48),
+            thickness: (1 - s * 0.84) * 0.16,
+          }), 18, 18);
+          const pecMesh = new THREE.Mesh(pecGeo, finMat);
+          root.add(pecMesh);
+          deformableMeshes.push({ mesh: pecMesh, basePos: new Float32Array(pecGeo.attributes.position.array) });
+        }
+
+        // 5. Pelvic Fins
+        for (const side of [1, -1]) {
+          const pelvGeo = createAirfoilFinGeometry((s) => ({
+            xLead: -1.05 - s * 0.45,
+            xTrail: -1.48 - s * 0.16,
+            y: -0.32 - s * 0.22,
+            zCenter: side * (0.20 + s * 0.48),
+            thickness: (1 - s * 0.85) * 0.07,
+          }), 10, 14);
+          const pelvMesh = new THREE.Mesh(pelvGeo, finMat);
+          root.add(pelvMesh);
+          deformableMeshes.push({ mesh: pelvMesh, basePos: new Float32Array(pelvGeo.attributes.position.array) });
+        }
+
+        // 6. Anal Fin
+        const analGeo = createAirfoilFinGeometry((s) => ({
+          xLead: -2.15 - s * 0.34,
+          xTrail: -2.48 - s * 0.04,
+          y: -0.18 - s * 0.28,
+          zCenter: 0,
+          thickness: (1 - s * 0.85) * 0.06,
+        }), 8, 12);
+        const analMesh = new THREE.Mesh(analGeo, finMat);
+        root.add(analMesh);
+        deformableMeshes.push({ mesh: analMesh, basePos: new Float32Array(analGeo.attributes.position.array) });
+
+        // 7. Asymmetrical Crescent Caudal Fin
+        const upperTailGeo = createAirfoilFinGeometry((s) => {
+          const notch = s > 0.78 ? Math.sin(((s - 0.78) / 0.22) * Math.PI) * 0.08 : 0;
+          return {
+            xLead: -3.45 - Math.pow(Math.max(0, s), 1.05) * 1.42,
+            xTrail: -3.88 - Math.pow(Math.max(0, s), 1.15) * 1.08 + notch,
+            y: -0.02 + s * 1.48,
+            zCenter: 0,
+            thickness: (1 - s * 0.86) * 0.13,
+          };
+        }, 18, 16);
+        const upperTailMesh = new THREE.Mesh(upperTailGeo, finMat);
+        root.add(upperTailMesh);
+        deformableMeshes.push({ mesh: upperTailMesh, basePos: new Float32Array(upperTailGeo.attributes.position.array) });
+
+        const lowerTailGeo = createAirfoilFinGeometry((s) => ({
+          xLead: -3.45 - Math.pow(Math.max(0, s), 1.05) * 0.95,
+          xTrail: -3.88 - Math.pow(Math.max(0, s), 1.1) * 0.65,
+          y: 0.02 - s * 0.98,
+          zCenter: 0,
+          thickness: (1 - s * 0.86) * 0.11,
+        }), 14, 16);
+        const lowerTailMesh = new THREE.Mesh(lowerTailGeo, finMat);
+        root.add(lowerTailMesh);
+        deformableMeshes.push({ mesh: lowerTailMesh, basePos: new Float32Array(lowerTailGeo.attributes.position.array) });
+
+        // 8. Glossy Dark Eyes
+        const eyeGeo = new THREE.SphereGeometry(0.068, 20, 20);
+        const eyeMat = new THREE.MeshPhysicalMaterial({
+          color: 0x05080d,
+          roughness: 0.08,
+          metalness: 0.15,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.05,
+        });
+        const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
+        eyeL.position.set(2.45, 0.08, 0.34);
+        const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
+        eyeR.position.set(2.45, 0.08, -0.34);
+        root.add(eyeL, eyeR);
+
+        return root;
+      }
+
+      function buildGodRays(scene) {
+        godRays = [];
+        const rayCanvas = document.createElement('canvas');
+        rayCanvas.width = 128;
+        rayCanvas.height = 512;
+        const rCtx = rayCanvas.getContext('2d');
+        const g = rCtx.createLinearGradient(0, 0, 0, 512);
+        g.addColorStop(0.0, 'rgba(130, 225, 255, 0.30)');
+        g.addColorStop(0.45, 'rgba(56, 189, 248, 0.12)');
+        g.addColorStop(1.0, 'rgba(2, 11, 22, 0.0)');
+        rCtx.fillStyle = g;
+        rCtx.fillRect(0, 0, 128, 512);
+
+        rCtx.globalCompositeOperation = 'destination-in';
+        const hGrad = rCtx.createLinearGradient(0, 0, 128, 0);
+        hGrad.addColorStop(0, 'rgba(0,0,0,0)');
+        hGrad.addColorStop(0.5, 'rgba(0,0,0,1)');
+        hGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        rCtx.fillStyle = hGrad;
+        rCtx.fillRect(0, 0, 128, 512);
+
+        const rayTex = new THREE.CanvasTexture(rayCanvas);
+
+        for (let i = 0; i < 9; i++) {
+          const mat = new THREE.MeshBasicMaterial({
+            map: rayTex,
+            transparent: true,
+            opacity: 0.22 + Math.random() * 0.16,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+          });
+          const plane = new THREE.Mesh(new THREE.PlaneGeometry(3.2 + Math.random() * 2.8, 18), mat);
+          plane.position.set(-10 + i * 2.6 + (Math.random() - 0.5), 2.5, -5 - Math.random() * 6);
+          plane.rotation.z = -0.22 - Math.random() * 0.12;
+          scene.add(plane);
+          godRays.push({
+            mesh: plane,
+            baseRot: plane.rotation.z,
+            baseOp: mat.opacity,
+            phase: Math.random() * Math.PI * 2,
+          });
+        }
+      }
+
+      function initSharkCGIScene() {
+        if (typeof THREE === 'undefined' || sRenderer) return;
+        try {
+          sRenderer = new THREE.WebGLRenderer({
+            canvas: sharkCanvas,
+            alpha: true,
+            antialias: true,
+            powerPreference: 'high-performance',
+          });
+          sRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          sRenderer.setSize(window.innerWidth, window.innerHeight, false);
+          sRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+          sRenderer.toneMappingExposure = 1.12;
+          sRenderer.outputEncoding = THREE.sRGBEncoding;
+
+          sScene = new THREE.Scene();
+          sScene.fog = new THREE.FogExp2(0x041526, 0.044);
+
+          sCamera = new THREE.PerspectiveCamera(40, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 100);
+          sCamera.position.set(0, 0.35, 11.8);
+
+          sScene.add(new THREE.HemisphereLight(0x4fa8cc, 0x020b16, 0.95));
+
+          const keyLight = new THREE.DirectionalLight(0x9de4ff, 2.05);
+          keyLight.position.set(3.5, 9.5, 6.5);
+          sScene.add(keyLight);
+
+          const rimLight = new THREE.DirectionalLight(0x56d8ff, 1.55);
+          rimLight.position.set(-7.5, 4.5, -5.5);
+          sScene.add(rimLight);
+
+          buildGodRays(sScene);
+
+          const snowCount = 240;
+          const snowPos = new Float32Array(snowCount * 3);
+          for (let i = 0; i < snowCount; i++) {
+            snowPos[i * 3] = (Math.random() - 0.5) * 28;
+            snowPos[i * 3 + 1] = (Math.random() - 0.5) * 14;
+            snowPos[i * 3 + 2] = (Math.random() - 0.5) * 14;
+          }
+          const snowGeo = new THREE.BufferGeometry();
+          snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+          marineSnow = new THREE.Points(
+            snowGeo,
+            new THREE.PointsMaterial({ color: 0xbbeeff, size: 0.055, transparent: true, opacity: 0.45, depthWrite: false })
+          );
+          sScene.add(marineSnow);
+
+          const bGeo = new THREE.SphereGeometry(0.05, 8, 8);
+          const bBaseMat = new THREE.MeshStandardMaterial({
+            color: 0xd9f5ff,
+            transparent: true,
+            opacity: 0.45,
+            roughness: 0.1,
+            metalness: 0.1,
+          });
+          for (let i = 0; i < 38; i++) {
+            const m = new THREE.Mesh(bGeo, bBaseMat.clone());
+            m.visible = false;
+            sScene.add(m);
+            trailBubbles.push({ mesh: m, life: 0, maxLife: 1.4, vx: 0, vy: 0, vz: 0 });
+          }
+
+          sharkGroup = buildCGIShark();
+          sharkGroup.scale.setScalar(1.06);
+          sScene.add(sharkGroup);
+        } catch (err) {
+          console.warn('WebGL init skipped:', err);
+        }
+      }
+
+      function deformSharkSwimming(t) {
+        const freq = 0.72;
+        const speed = 4.9;
+        for (const item of deformableMeshes) {
+          const pos = item.mesh.geometry.attributes.position.array;
+          const base = item.basePos;
+          for (let i = 0; i < pos.length; i += 3) {
+            const bx = base[i];
+            const bz = base[i + 2];
+            const tailWeight = Math.max(0, (2.4 - bx) / 6.8);
+            const amp = 0.025 + Math.pow(tailWeight, 1.85) * 0.62;
+            pos[i + 2] = bz + Math.sin(t * speed - bx * freq) * amp;
+          }
+          item.mesh.geometry.attributes.position.needsUpdate = true;
+          item.mesh.geometry.computeVertexNormals();
+        }
+      }
+
+      function animateSharkIntro(ts) {
+        if (!introRunning || !sRenderer) return;
+        if (introLastTs === null) introLastTs = ts;
+        const dt = Math.min(0.05, (ts - introLastTs) / 1000);
+        introLastTs = ts;
+
+        const elapsed = (ts - introStartTs) / 1000;
+        causticUniforms.uTime.value = elapsed;
+
+        for (const r of godRays) {
+          r.mesh.rotation.z = r.baseRot + Math.sin(elapsed * 0.65 + r.phase) * 0.04;
+          r.mesh.material.opacity = r.baseOp * (0.78 + Math.sin(elapsed * 0.9 + r.phase) * 0.22);
+        }
+
+        if (marineSnow) {
+          const arr = marineSnow.geometry.attributes.position.array;
+          for (let i = 0; i < arr.length; i += 3) {
+            arr[i + 1] += dt * 0.14;
+            if (arr[i + 1] > 7) arr[i + 1] = -7;
+          }
+          marineSnow.geometry.attributes.position.needsUpdate = true;
+        }
+
+        if (sharkGroup) {
+          if (elapsed < 0.8) {
+            sharkGroup.visible = false;
+          } else {
+            sharkGroup.visible = true;
+            const swimT = Math.min(1, (elapsed - 0.8) / 3.4);
+            sharkGroup.position.x = -15.5 + 32.0 * swimT;
+            sharkGroup.position.y = Math.sin(swimT * Math.PI * 1.4) * 0.34;
+            sharkGroup.position.z = Math.sin(swimT * Math.PI) * 1.65 - 0.7;
+
+            sharkGroup.rotation.y = -0.18 + Math.sin(elapsed * 0.9) * 0.04;
+            sharkGroup.rotation.z = Math.cos(swimT * Math.PI * 1.4) * 0.045;
+            sharkGroup.rotation.x = Math.sin(elapsed * 1.3) * 0.04;
+
+            deformSharkSwimming(elapsed);
+
+            for (const b of trailBubbles) {
+              if (b.life > 0) {
+                b.life -= dt;
+                b.mesh.position.x += b.vx * dt;
+                b.mesh.position.y += b.vy * dt;
+                b.mesh.position.z += b.vz * dt;
+                b.mesh.material.opacity = Math.max(0, (b.life / b.maxLife) * 0.44);
+                if (b.life <= 0) b.mesh.visible = false;
+              } else if (Math.random() < 0.18 && sharkGroup.position.x > -11 && sharkGroup.position.x < 11) {
+                b.life = 0.8 + Math.random() * 0.9;
+                b.maxLife = b.life;
+                b.mesh.scale.setScalar(0.45 + Math.random() * 1.1);
+                b.mesh.position.set(
+                  sharkGroup.position.x - 2.6 + (Math.random() - 0.5) * 2.0,
+                  sharkGroup.position.y + (Math.random() - 0.5) * 0.65,
+                  sharkGroup.position.z + (Math.random() - 0.5) * 1.0
+                );
+                b.vx = -0.5 - Math.random() * 0.4;
+                b.vy = 0.7 + Math.random() * 0.85;
+                b.vz = (Math.random() - 0.5) * 0.25;
+                b.mesh.visible = true;
+              }
+            }
+          }
+        }
+
+        sRenderer.render(sScene, sCamera);
+        sharkAnimId = requestAnimationFrame(animateSharkIntro);
+      }
+
+      function clearIntroTimers() {
+        introTimers.forEach((t) => clearTimeout(t));
+        introTimers = [];
+      }
+
+      function finishIntro() {
+        clearIntroTimers();
+        introOverlay.classList.add('fade-out');
+        heroReveals.forEach((el) => el.classList.add('visible'));
+        setTimeout(() => {
+          introRunning = false;
+          if (sharkAnimId) {
+            cancelAnimationFrame(sharkAnimId);
+            sharkAnimId = null;
+          }
+        }, 680);
+      }
+
+      function playIntroSequence() {
+        clearIntroTimers();
+        initSharkCGIScene();
+        introOverlay.classList.remove('fade-out');
+        heroReveals.forEach((el) => el.classList.remove('visible'));
+
+        trailBubbles.forEach((b) => {
+          b.life = 0;
+          b.mesh.visible = false;
+        });
+
+        introRunning = true;
+        introStartTs = performance.now();
+        introLastTs = null;
+        if (sharkAnimId) cancelAnimationFrame(sharkAnimId);
+        sharkAnimId = requestAnimationFrame(animateSharkIntro);
+
+        introTimers.push(setTimeout(finishIntro, 4200));
+      }
+
+      btnSkipIntro.addEventListener('click', finishIntro);
+      btnReplayIntro.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(playIntroSequence, 200);
+      });
+
+      /* ---------------------------------------------------------
+         5. HERO PORTRAIT (READ-ONLY)
+      --------------------------------------------------------- */
+      const portraitContainer = document.getElementById('portrait-container');
+
+      function renderPortraitPlaceholder() {
+        portraitContainer.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center relative overflow-hidden bg-gradient-to-b from-[#0a2f52] via-[#051a30] to-[#020b16]">
+            <svg class="w-36 h-36 sm:w-44 sm:h-44 text-sky-400/20" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+              <circle cx="60" cy="42" r="22" />
+              <path d="M22 108c4-24 20-36 38-36s34 12 38 36H22z" />
+            </svg>
+            <span class="absolute text-3xl sm:text-4xl font-display font-extrabold tracking-[0.2em] text-sky-200/80 select-none">ĐT</span>
+          </div>
+        `;
+      }
+
+      function renderHeroPortrait() {
+        const resolved = resolveImageUrl(CONFIG.avatar);
+        if (!resolved) {
+          renderPortraitPlaceholder();
+          return;
+        }
+        portraitContainer.innerHTML = '';
+        const img = createResilientImage(
+          resolved,
+          'Đặng Trần Đại Tần',
+          'w-full h-full object-cover',
+          renderPortraitPlaceholder
+        );
+        portraitContainer.appendChild(img);
+      }
+
+      /* ---------------------------------------------------------
+         6. PROJECTS SECTION (SCROLL FADE-IN + DETAIL MODAL)
+      --------------------------------------------------------- */
+      const projectsGrid = document.getElementById('projects-grid');
+      const projectModal = document.getElementById('project-modal');
+      const modalProjectMedia = document.getElementById('modal-project-media');
+
+      const scrollObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              scrollObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      const OCEAN_CARD_GRADIENTS = [
+        'from-[#0b3457] via-[#061e36] to-[#020c18]',
+        'from-[#09304f] via-[#051b31] to-[#020b16]',
+        'from-[#082d4c] via-[#061c34] to-[#020b16]',
+        'from-[#0b2b4e] via-[#061933] to-[#020b16]',
+        'from-[#07314a] via-[#041b30] to-[#020b16]',
+      ];
+
+      function buildOceanPlaceholder(idx, labelText) {
+        const grad = OCEAN_CARD_GRADIENTS[idx % OCEAN_CARD_GRADIENTS.length];
+        const wrap = document.createElement('div');
+        wrap.className = `w-full h-full relative overflow-hidden bg-gradient-to-br ${grad} flex items-center justify-center p-6`;
+        wrap.innerHTML = `
+          <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 170 Q 100 130 200 170 T 400 165 L 400 250 L 0 250 Z" fill="#38bdf8" fill-opacity="0.35" />
+            <path d="M0 198 Q 110 165 220 198 T 400 192 L 400 250 L 0 250 Z" fill="#06b6d4" fill-opacity="0.28" />
+          </svg>
+          <span class="relative z-10 text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase text-sky-200/65 text-center">${labelText}</span>
+        `;
+        return wrap;
+      }
+
+      function openProjectModal(proj, idx) {
+        modalProjectMedia.innerHTML = '';
+        const rawImg = CONFIG.projects ? CONFIG.projects[proj.key] : '';
+        const resolved = resolveImageUrl(rawImg);
+
+        if (resolved) {
+          const img = createResilientImage(
+            resolved,
+            proj.title,
+            'w-full h-full object-cover',
+            () => {
+              modalProjectMedia.innerHTML = '';
+              modalProjectMedia.appendChild(buildOceanPlaceholder(idx, proj.org));
+            }
+          );
+          modalProjectMedia.appendChild(img);
+        } else {
+          modalProjectMedia.appendChild(buildOceanPlaceholder(idx, proj.org));
+        }
+
+        document.getElementById('modal-project-role').textContent = proj.tag;
+        document.getElementById('modal-project-org').textContent = `• ${proj.org}`;
+        document.getElementById('modal-project-period').textContent = `(${proj.time})`;
+        document.getElementById('modal-project-title').textContent = proj.title;
+        document.getElementById('modal-project-desc').textContent = proj.detail;
+
+        projectModal.classList.remove('hidden');
+        projectModal.classList.add('flex');
+      }
+
+      function closeProjectModal() {
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+      }
+
+      document.getElementById('btn-close-project-modal').addEventListener('click', closeProjectModal);
+      projectModal.addEventListener('click', (e) => {
+        if (e.target === projectModal) closeProjectModal();
+      });
+
+      function renderProjects() {
+        projectsGrid.innerHTML = '';
+        PROJECT_LIST.forEach((proj, idx) => {
+          const card = document.createElement('article');
+          card.className =
+            'reveal-on-scroll glass-card rounded-2xl overflow-hidden flex flex-col w-full md:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.17rem)] border border-sky-400/15 hover:border-sky-400/45 hover:-translate-y-1 transition-all duration-300 cursor-pointer group';
+          card.style.transitionDelay = `${(idx % 3) * 75}ms`;
+
+          const mediaFrame = document.createElement('div');
+          mediaFrame.className = 'aspect-[16/10] w-full overflow-hidden bg-[#041526] relative';
+          const rawImg = CONFIG.projects ? CONFIG.projects[proj.key] : '';
+          const resolved = resolveImageUrl(rawImg);
+
+          if (resolved) {
+            const img = createResilientImage(
+              resolved,
+              proj.title,
+              'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500',
+              () => {
+                mediaFrame.innerHTML = '';
+                mediaFrame.appendChild(buildOceanPlaceholder(idx, `0${idx + 1} • ${proj.org}`));
+              }
+            );
+            mediaFrame.appendChild(img);
+          } else {
+            mediaFrame.appendChild(buildOceanPlaceholder(idx, `0${idx + 1} • ${proj.org}`));
+          }
+
+          const body = document.createElement('div');
+          body.className = 'p-5 flex-1 flex flex-col justify-between space-y-3';
+          body.innerHTML = `
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-1 rounded-full bg-sky-400/12 border border-sky-400/25 text-[11px] text-sky-300 font-medium leading-snug">${proj.tag}</span>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-snug group-hover:text-sky-200 transition">${proj.title}</h3>
+            </div>
+            <div class="pt-1 flex items-center justify-between text-xs text-sky-400/90">
+              <span class="text-slate-400">${proj.time}</span>
+              <span class="inline-flex items-center gap-1 font-medium group-hover:translate-x-0.5 transition-transform">
+                <span>Chi tiết</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6" /></svg>
+              </span>
+            </div>
+          `;
+
+          card.appendChild(mediaFrame);
+          card.appendChild(body);
+          card.addEventListener('click', () => openProjectModal(proj, idx));
+
+          projectsGrid.appendChild(card);
+          scrollObserver.observe(card);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         7. POSTERS SECTION (3x3 GRID, LIGHTBOX)
+      --------------------------------------------------------- */
+      const postersGrid = document.getElementById('posters-grid');
+      const posterLightbox = document.getElementById('poster-lightbox');
+      const lightboxContent = document.getElementById('lightbox-content');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      let currentLightboxIdx = 0;
+
+      function buildPosterMinimalArt(index, title) {
+        const hues = [
+          ['#082947', '#041425'],
+          ['#092d4f', '#031221'],
+          ['#072b45', '#020e1c'],
+        ];
+        const [c1, c2] = hues[index % hues.length];
+        const el = document.createElement('div');
+        el.className = 'w-full h-full relative flex items-center justify-center overflow-hidden';
+        el.style.background = `linear-gradient(160deg, ${c1} 0%, ${c2} 100%)`;
+        el.innerHTML = `
+          <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">
+            <circle cx="${70 + (index * 37) % 160}" cy="${90 + (index * 43) % 140}" r="85" fill="#38bdf8" fill-opacity="0.22" />
+            <path d="M0 295 Q 80 260 160 295 T 300 290 L 300 400 L 0 400 Z" fill="#06b6d4" fill-opacity="0.25" />
+          </svg>
+          <div class="relative z-10 text-center px-6">
+            <span class="block text-5xl font-display font-extrabold text-sky-300/20 tracking-tighter">0${index + 1}</span>
+          </div>
+        `;
+        return el;
+      }
+
+      function showLightboxAt(index) {
+        const total = POSTER_LIST.length;
+        currentLightboxIdx = ((index % total) + total) % total;
+        const poster = POSTER_LIST[currentLightboxIdx];
+        const rawImg = CONFIG.posters ? CONFIG.posters[poster.key] : '';
+        const resolved = resolveImageUrl(rawImg);
+
+        lightboxContent.innerHTML = '';
+        if (resolved) {
+          const img = createResilientImage(
+            resolved,
+            poster.title,
+            'max-w-full max-h-[82vh] w-auto h-auto object-contain',
+            () => {
+              lightboxContent.innerHTML = '';
+              const fallbackBox = document.createElement('div');
+              fallbackBox.className = 'w-72 sm:w-96 aspect-[3/4]';
+              fallbackBox.appendChild(buildPosterMinimalArt(currentLightboxIdx, poster.title));
+              lightboxContent.appendChild(fallbackBox);
+            }
+          );
+          lightboxContent.appendChild(img);
+        } else {
+          const fallbackBox = document.createElement('div');
+          fallbackBox.className = 'w-72 sm:w-96 aspect-[3/4]';
+          fallbackBox.appendChild(buildPosterMinimalArt(currentLightboxIdx, poster.title));
+          lightboxContent.appendChild(fallbackBox);
+        }
+
+        lightboxCaption.textContent = `${poster.title} (${currentLightboxIdx + 1}/${total})`;
+        posterLightbox.classList.remove('hidden');
+        posterLightbox.classList.add('flex');
+      }
+
+      function closeLightbox() {
+        posterLightbox.classList.add('hidden');
+        posterLightbox.classList.remove('flex');
+      }
+
+      document.getElementById('btn-close-lightbox').addEventListener('click', closeLightbox);
+      document.getElementById('btn-lightbox-prev').addEventListener('click', (e) => {
+        e.stopPropagation();
+        showLightboxAt(currentLightboxIdx - 1);
+      });
+      document.getElementById('btn-lightbox-next').addEventListener('click', (e) => {
+        e.stopPropagation();
+        showLightboxAt(currentLightboxIdx + 1);
+      });
+      posterLightbox.addEventListener('click', (e) => {
+        if (e.target === posterLightbox) closeLightbox();
+      });
+
+      function renderPosters() {
+        postersGrid.innerHTML = '';
+        POSTER_LIST.forEach((poster, idx) => {
+          const card = document.createElement('div');
+          card.className =
+            'poster-card reveal-on-scroll relative aspect-[3/4] rounded-2xl overflow-hidden border border-sky-400/20 bg-[#041526] cursor-pointer';
+          card.style.transitionDelay = `${(idx % 3) * 65}ms`;
+
+          const mediaHolder = document.createElement('div');
+          mediaHolder.className = 'w-full h-full';
+          const rawImg = CONFIG.posters ? CONFIG.posters[poster.key] : '';
+          const resolved = resolveImageUrl(rawImg);
+
+          if (resolved) {
+            const img = createResilientImage(
+              resolved,
+              poster.title,
+              'w-full h-full object-cover',
+              () => {
+                mediaHolder.innerHTML = '';
+                mediaHolder.appendChild(buildPosterMinimalArt(idx, poster.title));
+              }
+            );
+            mediaHolder.appendChild(img);
+          } else {
+            mediaHolder.appendChild(buildPosterMinimalArt(idx, poster.title));
+          }
+
+          const titleOverlay = document.createElement('div');
+          titleOverlay.className = 'absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent';
+          titleOverlay.innerHTML = `<h3 class="text-sm sm:text-base font-bold text-white">${poster.title}</h3>`;
+
+          card.appendChild(mediaHolder);
+          card.appendChild(titleOverlay);
+          card.addEventListener('click', () => showLightboxAt(idx));
+
+          postersGrid.appendChild(card);
+          scrollObserver.observe(card);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         8. VIDEO & SHOWREEL SECTION (READ-ONLY)
+      --------------------------------------------------------- */
+      const videoPlayerContainer = document.getElementById('video-player-container');
+      const videoPlaylistEl = document.getElementById('video-playlist');
+      const showreelCanvas = document.getElementById('showreel-canvas');
+      const sCtx = showreelCanvas.getContext('2d');
+      const directVideoEl = document.getElementById('direct-video-el');
+      const embedIframeEl = document.getElementById('embed-iframe-el');
+      const videoBigPlay = document.getElementById('video-big-play');
+      const videoPlayToggle = document.getElementById('video-play-toggle');
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause = document.getElementById('icon-pause');
+      const videoTimeEl = document.getElementById('video-time');
+      const videoScrubber = document.getElementById('video-scrubber');
+      const videoFullscreen = document.getElementById('video-fullscreen');
+      const videoStatusDot = document.getElementById('video-status-dot');
+      const videoTopBadge = document.getElementById('video-top-badge');
+      const videoClipBadge = document.getElementById('video-clip-title-badge');
+      const videoControlsBar = document.getElementById('video-controls-bar');
+
+      const VIDEO_PALETTES = [
+        ['#062745', '#38bdf8', '#06b6d4'],
+        ['#06233e', '#60a5fa', '#38bdf8'],
+        ['#07253d', '#2dd4bf', '#38bdf8'],
+        ['#09203b', '#818cf8', '#38bdf8'],
+        ['#06263d', '#34d399', '#06b6d4'],
+      ];
+
+      const CANVAS_DURATION = 30;
+      let activeVideoIdx = 0;
+      let currentPlayerMode = 'canvas';
+      let canvasPlaying = false;
+      let canvasTime = 0;
+      let canvasLastTs = null;
+      let canvasRafId = null;
+
+      const showreelParticles = Array.from({ length: 44 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 1.2 + Math.random() * 2.6,
+        speed: 0.024 + Math.random() * 0.048,
+        phase: Math.random() * Math.PI * 2,
+      }));
+
+      function formatTime(sec) {
+        const safe = Math.max(0, Math.floor(Number.isFinite(sec) ? sec : 0));
+        const m = String(Math.floor(safe / 60)).padStart(2, '0');
+        const s = String(safe % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      function resizeShowreelCanvas() {
+        const rect = showreelCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(320, Math.floor(rect.width * dpr));
+        const h = Math.max(180, Math.floor(rect.height * dpr));
+        if (showreelCanvas.width !== w || showreelCanvas.height !== h) {
+          showreelCanvas.width = w;
+          showreelCanvas.height = h;
+        }
+      }
+
+      function updateCanvasPlayUI(isPlaying) {
+        if (isPlaying) {
+          iconPlay.classList.add('hidden');
+          iconPause.classList.remove('hidden');
+          videoBigPlay.classList.add('opacity-0', 'pointer-events-none', 'scale-90');
+          videoStatusDot.classList.remove('bg-slate-400');
+          videoStatusDot.classList.add('bg-cyan-400', 'animate-pulse');
+        } else {
+          iconPlay.classList.remove('hidden');
+          iconPause.classList.add('hidden');
+          videoBigPlay.classList.remove('opacity-0', 'pointer-events-none', 'scale-90');
+          videoStatusDot.classList.remove('bg-cyan-400', 'animate-pulse');
+          videoStatusDot.classList.add('bg-slate-400');
+        }
+      }
+
+      function drawCanvasShowreelFrame(timeSec) {
+        resizeShowreelCanvas();
+        const w = showreelCanvas.width;
+        const h = showreelCanvas.height;
+        const item = VIDEO_LIST[activeVideoIdx];
+        const [bgHex, accent1, accent2] = VIDEO_PALETTES[activeVideoIdx % VIDEO_PALETTES.length];
+
+        const grad = sCtx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, bgHex);
+        grad.addColorStop(0.55, '#041526');
+        grad.addColorStop(1, '#020b16');
+        sCtx.fillStyle = grad;
+        sCtx.fillRect(0, 0, w, h);
+
+        sCtx.save();
+        for (let i = 0; i < 4; i++) {
+          const xBase = w * (0.15 + i * 0.24) + Math.sin(timeSec * 0.6 + i * 1.4) * w * 0.04;
+          const beamW = w * 0.14;
+          const bGrad = sCtx.createLinearGradient(xBase, 0, xBase + beamW * 0.6, h);
+          bGrad.addColorStop(0, 'rgba(56, 189, 248, 0.14)');
+          bGrad.addColorStop(0.6, 'rgba(6, 182, 212, 0.04)');
+          bGrad.addColorStop(1, 'rgba(2, 11, 22, 0)');
+          sCtx.fillStyle = bGrad;
+          sCtx.beginPath();
+          sCtx.moveTo(xBase - beamW * 0.3, 0);
+          sCtx.lineTo(xBase + beamW * 0.7, 0);
+          sCtx.lineTo(xBase + beamW * 1.4, h);
+          sCtx.lineTo(xBase - beamW * 0.1, h);
+          sCtx.closePath();
+          sCtx.fill();
+        }
+        sCtx.restore();
+
+        for (const p of showreelParticles) {
+          const py = ((p.y - timeSec * p.speed) % 1 + 1) % 1;
+          const px = p.x + Math.sin(timeSec * 0.9 + p.phase) * 0.015;
+          sCtx.beginPath();
+          sCtx.arc(px * w, py * h, p.r * (w / 960), 0, Math.PI * 2);
+          sCtx.fillStyle = 'rgba(186, 230, 253, 0.28)';
+          sCtx.fill();
+        }
+
+        sCtx.save();
+        sCtx.beginPath();
+        const waveY = h * 0.68;
+        for (let x = 0; x <= w; x += Math.max(4, w / 120)) {
+          const norm = x / w;
+          const amp = Math.sin(norm * Math.PI) * (h * 0.045);
+          const y = waveY + Math.sin(norm * 10 - timeSec * 2.6) * amp;
+          if (x === 0) sCtx.moveTo(x, y);
+          else sCtx.lineTo(x, y);
+        }
+        sCtx.strokeStyle = accent1;
+        sCtx.globalAlpha = 0.45;
+        sCtx.lineWidth = Math.max(2, w / 420);
+        sCtx.stroke();
+        sCtx.restore();
+
+        sCtx.save();
+        sCtx.textAlign = 'center';
+        sCtx.textBaseline = 'middle';
+        sCtx.fillStyle = accent2;
+        sCtx.font = `600 ${Math.max(12, Math.round(w * 0.014))}px "Be Vietnam Pro", sans-serif`;
+        sCtx.fillText(item.subtitle.toUpperCase(), w * 0.5, h * 0.40);
+
+        sCtx.fillStyle = '#ffffff';
+        sCtx.font = `800 ${Math.max(18, Math.round(w * 0.032))}px "Be Vietnam Pro", sans-serif`;
+        sCtx.fillText(item.label, w * 0.5, h * 0.49);
+
+        sCtx.fillStyle = 'rgba(148, 163, 184, 0.85)';
+        sCtx.font = `400 ${Math.max(11, Math.round(w * 0.013))}px "Be Vietnam Pro", sans-serif`;
+        sCtx.fillText('SHOWREEL • ĐẶNG TRẦN ĐẠI TẦN', w * 0.5, h * 0.57);
+        sCtx.restore();
+      }
+
+      function stepCanvasShowreel(ts) {
+        if (!canvasPlaying || currentPlayerMode !== 'canvas') return;
+        if (canvasLastTs === null) canvasLastTs = ts;
+        const dt = Math.min(0.08, (ts - canvasLastTs) / 1000);
+        canvasLastTs = ts;
+
+        canvasTime += dt;
+        if (canvasTime >= CANVAS_DURATION) canvasTime = 0;
+
+        drawCanvasShowreelFrame(canvasTime);
+        videoScrubber.value = canvasTime;
+        videoTimeEl.textContent = `${formatTime(canvasTime)} / ${formatTime(CANVAS_DURATION)}`;
+        canvasRafId = requestAnimationFrame(stepCanvasShowreel);
+      }
+
+      function toggleCanvasPlayback() {
+        if (currentPlayerMode !== 'canvas') return;
+        canvasPlaying = !canvasPlaying;
+        updateCanvasPlayUI(canvasPlaying);
+        if (canvasPlaying) {
+          canvasLastTs = null;
+          canvasRafId = requestAnimationFrame(stepCanvasShowreel);
+        }
+      }
+
+      function renderVideoTabs() {
+        videoPlaylistEl.innerHTML = '';
+        VIDEO_LIST.forEach((item, idx) => {
+          const isActive = idx === activeVideoIdx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isActive
+            ? 'px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-sky-400/20 text-sky-200 border border-sky-400/60 shadow-[0_0_16px_rgba(56,189,248,0.2)] transition'
+            : 'px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium glass text-slate-300 hover:text-sky-200 hover:border-sky-400/35 transition';
+          btn.textContent = item.label;
+          btn.addEventListener('click', () => loadVideoTab(idx));
+          videoPlaylistEl.appendChild(btn);
+        });
+      }
+
+      function loadVideoTab(index) {
+        activeVideoIdx = index;
+        const item = VIDEO_LIST[index];
+        const rawUrl = CONFIG.videos ? CONFIG.videos[item.key] : '';
+        const source = resolveVideoSource(rawUrl);
+
+        canvasPlaying = false;
+        if (canvasRafId) {
+          cancelAnimationFrame(canvasRafId);
+          canvasRafId = null;
+        }
+        directVideoEl.pause();
+        directVideoEl.removeAttribute('src');
+        directVideoEl.load();
+        embedIframeEl.src = 'about:blank';
+
+        renderVideoTabs();
+        videoClipBadge.textContent = item.label.toUpperCase();
+
+        if (source.mode === 'embed') {
+          currentPlayerMode = 'embed';
+          showreelCanvas.classList.add('hidden');
+          directVideoEl.classList.add('hidden');
+          embedIframeEl.classList.remove('hidden');
+          videoBigPlay.classList.add('hidden');
+          videoTopBadge.classList.add('hidden');
+          videoControlsBar.classList.add('hidden');
+
+          embedIframeEl.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          embedIframeEl.src = source.src;
+        } else if (source.mode === 'video') {
+          currentPlayerMode = 'video';
+          showreelCanvas.classList.add('hidden');
+          embedIframeEl.classList.add('hidden');
+          directVideoEl.classList.remove('hidden');
+          videoBigPlay.classList.add('hidden');
+          videoTopBadge.classList.add('hidden');
+          videoControlsBar.classList.add('hidden');
+
+          directVideoEl.src = source.src;
+          directVideoEl.load();
+        } else {
+          currentPlayerMode = 'canvas';
+          directVideoEl.classList.add('hidden');
+          embedIframeEl.classList.add('hidden');
+          showreelCanvas.classList.remove('hidden');
+          videoBigPlay.classList.remove('hidden');
+          videoTopBadge.classList.remove('hidden');
+          videoControlsBar.classList.remove('hidden');
+
+          canvasTime = 0;
+          videoScrubber.min = 0;
+          videoScrubber.max = CANVAS_DURATION;
+          videoScrubber.value = 0;
+          videoTimeEl.textContent = `00:00 / ${formatTime(CANVAS_DURATION)}`;
+          updateCanvasPlayUI(false);
+          drawCanvasShowreelFrame(0);
+        }
+      }
+
+      videoBigPlay.addEventListener('click', toggleCanvasPlayback);
+      videoPlayToggle.addEventListener('click', toggleCanvasPlayback);
+
+      videoScrubber.addEventListener('input', (e) => {
+        if (currentPlayerMode !== 'canvas') return;
+        canvasTime = parseFloat(e.target.value) || 0;
+        drawCanvasShowreelFrame(canvasTime);
+        videoTimeEl.textContent = `${formatTime(canvasTime)} / ${formatTime(CANVAS_DURATION)}`;
+      });
+
+      videoFullscreen.addEventListener('click', () => {
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        if (videoPlayerContainer.classList.contains('video-pseudo-fullscreen')) {
+          videoPlayerContainer.classList.remove('video-pseudo-fullscreen');
+          if (currentPlayerMode === 'canvas') drawCanvasShowreelFrame(canvasTime);
+          return;
+        }
+        if (fsEl) {
+          const exitFn = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exitFn) exitFn.call(document);
+          return;
+        }
+        const reqFn = videoPlayerContainer.requestFullscreen || videoPlayerContainer.webkitRequestFullscreen;
+        if (reqFn) {
+          Promise.resolve(reqFn.call(videoPlayerContainer)).catch(() => {
+            videoPlayerContainer.classList.add('video-pseudo-fullscreen');
+            if (currentPlayerMode === 'canvas') drawCanvasShowreelFrame(canvasTime);
+          });
+        } else {
+          videoPlayerContainer.classList.add('video-pseudo-fullscreen');
+          if (currentPlayerMode === 'canvas') drawCanvasShowreelFrame(canvasTime);
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        if (currentPlayerMode === 'canvas') {
+          setTimeout(() => drawCanvasShowreelFrame(canvasTime), 60);
+        }
+      });
+
+      /* ---------------------------------------------------------
+         9. THANK YOU SECTION — SLOW RISING BUBBLES CANVAS
+      --------------------------------------------------------- */
+      const outroCanvas = document.getElementById('outro-bubbles-canvas');
+      const oCtx = outroCanvas ? outroCanvas.getContext('2d') : null;
+      let outroBubbles = [];
+      let outroLastTs = null;
+
+      function resizeOutroCanvas() {
+        if (!outroCanvas || !outroCanvas.parentElement) return;
+        const rect = outroCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        outroCanvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        outroCanvas.height = Math.max(300, Math.floor(rect.height * dpr));
+      }
+
+      function animateOutroBubbles(ts) {
+        if (!outroCanvas || !oCtx) return;
+        if (outroLastTs === null) outroLastTs = ts;
+        const dt = Math.min(0.06, (ts - outroLastTs) / 1000);
+        outroLastTs = ts;
+
+        const w = outroCanvas.width;
+        const h = outroCanvas.height;
+        oCtx.clearRect(0, 0, w, h);
+
+        const tSec = ts / 1000;
+        for (const b of outroBubbles) {
+          b.y -= b.speed * dt;
+          if (b.y < -0.05) {
+            b.y = 1.05;
+            b.x = Math.random();
+          }
+          const bx = (b.x + Math.sin(tSec * 1.1 + b.phase) * b.swayAmp) * w;
+          const by = b.y * h;
+          const rad = Math.max(1.5, b.r * (Math.min(w, h) / 700));
+
+          oCtx.beginPath();
+          oCtx.arc(bx, by, rad, 0, Math.PI * 2);
+          oCtx.strokeStyle = `rgba(125, 211, 252, ${b.alpha})`;
+          oCtx.lineWidth = 1.25;
+          oCtx.stroke();
+
+          oCtx.beginPath();
+          oCtx.arc(bx - rad * 0.3, by - rad * 0.3, Math.max(0.8, rad * 0.22), 0, Math.PI * 2);
+          oCtx.fillStyle = `rgba(224, 242, 254, ${b.alpha * 1.15})`;
+          oCtx.fill();
+        }
+        requestAnimationFrame(animateOutroBubbles);
+      }
+
+      function initOutroBubbles() {
+        if (!outroCanvas || !oCtx) return;
+        resizeOutroCanvas();
+        outroBubbles = Array.from({ length: 34 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 2.2 + Math.random() * 6.5,
+          speed: 0.015 + Math.random() * 0.032,
+          swayAmp: 0.008 + Math.random() * 0.014,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.14 + Math.random() * 0.28,
+        }));
+        requestAnimationFrame(animateOutroBubbles);
+      }
+
+      /* ---------------------------------------------------------
+         10. CONTACT COPY, KEYBOARD & RESIZE HANDLERS
+      --------------------------------------------------------- */
+      document.getElementById('btn-copy-email').addEventListener('click', () => {
+        copyToClipboard('daitan7733@gmail.com', 'Đã sao chép email daitan7733@gmail.com');
+      });
+      document.getElementById('btn-copy-phone').addEventListener('click', () => {
+        copyToClipboard('0342298162', 'Đã sao chép số điện thoại 0342298162');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProjectModal();
+          closeLightbox();
+          if (videoPlayerContainer.classList.contains('video-pseudo-fullscreen')) {
+            videoPlayerContainer.classList.remove('video-pseudo-fullscreen');
+            if (currentPlayerMode === 'canvas') drawCanvasShowreelFrame(canvasTime);
+          }
+        } else if (!posterLightbox.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') showLightboxAt(currentLightboxIdx - 1);
+          if (e.key === 'ArrowRight') showLightboxAt(currentLightboxIdx + 1);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (sRenderer && sCamera) {
+          sRenderer.setSize(window.innerWidth, window.innerHeight, false);
+          sCamera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
+          sCamera.updateProjectionMatrix();
+        }
+        resizeOutroCanvas();
+        if (currentPlayerMode === 'canvas') {
+          drawCanvasShowreelFrame(canvasTime);
+        }
+      });
+
+      /* ---------------------------------------------------------
+         11. BOOTSTRAP ON WINDOW LOAD
+      --------------------------------------------------------- */
+      let booted = false;
+      function bootApp() {
+        if (booted) return;
+        booted = true;
+
+        renderHeroPortrait();
+        renderProjects();
+        renderPosters();
+        loadVideoTab(0);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach((el) => scrollObserver.observe(el));
+        initOutroBubbles();
+        playIntroSequence();
+      }
+
+      if (document.readyState === 'complete') {
+        bootApp();
+      } else {
+        window.addEventListener('load', bootApp);
+      }
+    })();
+  </script>
+</body>
+</html>
